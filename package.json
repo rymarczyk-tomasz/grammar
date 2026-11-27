@@ -1,0 +1,9 @@
+{
+  "name": "gramatyka",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Gramatyka krok po kroku – nauka gramatyki angielskiej A1–B1 dla Polaków",
+  "scripts": {
+    "build": "node tools/build.js"
+  }
+}

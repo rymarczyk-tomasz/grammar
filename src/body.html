@@ -1,0 +1,99 @@
+<header class="top wrap" id="top">
+  <h1>Gramatyka krok po kroku</h1>
+  <p class="lede">12 tygodni: podstawy A1–A2 i najważniejsze tematy z B1. Wyjaśnienia po polsku, codzienna sesja z powtórką błędów, ćwiczenia i fiszki.</p>
+  <div class="legend">
+    <span class="chip k-s">osoba</span><span class="chip k-a">czasownik pomocniczy</span><span class="chip k-v">forma czasownika</span><span class="chip k-r">reszta zdania</span>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Sekcje">
+  <div class="wrap" role="tablist">
+    <button role="tab" data-tab="today" aria-selected="true" id="tab-today">Dziś</button>
+    <button role="tab" data-tab="plan" aria-selected="false" id="tab-plan">Plan</button>
+    <button role="tab" data-tab="quiz" aria-selected="false" id="tab-quiz">Ćwiczenia</button>
+    <button role="tab" data-tab="cards" aria-selected="false" id="tab-cards">Fiszki</button>
+    <button role="tab" data-tab="notes" aria-selected="false" id="tab-notes">Notatki</button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="view" id="view-today"><div id="today" class="stack"></div></section>
+
+  <section class="view" id="view-plan" hidden>
+    <div class="progress"><span id="totalLabel">0%</span><div class="bar"><i id="totalBar"></i></div><span>poziomów zaliczonych</span></div>
+    <p class="hint">Rozwiń tydzień. W tygodniach z krokami ucz się krok po kroku: krótkie wyjaśnienie i od razu ćwiczenia. Typowe błędy i dodatkowe przykłady rozwiniesz pod spodem. Tydzień jest zaliczony po czterech poziomach ćwiczeń: łatwe, średnie, trudne i układanie zdań.</p>
+    <div><button class="linkbtn" data-gloss="1">Nie znasz pojęcia? Słowniczek</button></div>
+    <div id="weeks" style="display:flex;flex-direction:column;gap:10px"></div>
+  </section>
+
+  <section class="view" id="view-quiz" hidden>
+    <div id="quizbox"></div>
+    <div class="setbox">
+      <span class="grouph" style="margin:0">Zmień zestaw</span>
+      <div class="box" style="gap:8px"><span class="label">Tydzień</span><div class="pick" id="weekpick"></div></div>
+      <div class="box" style="gap:8px" id="lvlwrap"><span class="label">Poziom</span><div class="pick" id="lvlpick"></div></div>
+      <div class="box" style="gap:8px"><span class="label">Sposób odpowiadania</span><div class="pick" id="qtype"></div></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-cards" hidden>
+    <div class="pick" id="cardset"><button data-c="v" aria-pressed="true">Słówka</button><button data-c="c" aria-pressed="false">Czasowniki nieregularne</button></div>
+    <div id="cards-v" class="stack">
+      <div class="pick" id="vmode"><button data-m="cards" aria-pressed="true">Fiszki</button><button data-m="test" aria-pressed="false">Test</button><button data-m="list" aria-pressed="false">Lista</button></div>
+      <div id="vbox" class="stack" style="gap:12px"></div>
+      <div class="progress"><span id="vLabel">0 / 0</span><div class="bar"><i id="vBar"></i></div><span>nauczone</span></div>
+    </div>
+    <div id="cards-c" class="stack" hidden>
+      <div id="verbdeck" class="stack" style="gap:12px"></div>
+      <div class="progress"><span id="verbLabel">0 / 0</span><div class="bar"><i id="verbBar"></i></div><span>nauczone</span></div>
+      <p class="hint" id="verbhint"></p>
+      <h3 style="margin-top:12px">Wszystkie czasowniki</h3>
+      <div class="tablewrap"><table id="verbtable"><thead><tr><th>1. forma</th><th>2. forma</th><th>3. forma</th><th>Po polsku</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-notes" hidden>
+    <div class="pick" id="noteset"><button data-n="t" aria-pressed="true">Przewodnik po czasach</button><button data-n="l" aria-pressed="false">Z lekcji</button><button data-n="f" aria-pressed="false">3 formy czasownika</button><button data-n="z" aria-pressed="false">Zaimki</button><button data-n="r" aria-pressed="false">Przyimki</button><button data-n="p" aria-pressed="false">Pojęcia</button></div>
+    <div id="notes-z" class="stack" hidden><div id="pron" class="stack" style="gap:28px"></div></div>
+    <div id="notes-r" class="stack" hidden><div id="prep" class="stack" style="gap:28px"></div></div>
+    <div id="notes-p" class="stack" hidden><p class="hint">Słowa, których używają wyjaśnienia w planie, z przykładem.</p><div id="gloss" class="vlist"></div></div>
+    <div id="notes-t" class="stack"><div id="guide" class="stack" style="gap:28px"></div></div>
+    <div id="notes-l" class="stack" hidden>
+      <p class="hint">Notatki z tablicy z lekcji z native speakerem, rozpisane po polsku. Kolejne tablice możesz mi podsyłać, dopiszę je tutaj.</p>
+      <div class="btnrow"><button class="btn primary" id="lessonQuiz">Ćwiczenia z lekcji</button></div>
+      <div id="lessons" style="display:flex;flex-direction:column;gap:22px"></div>
+    </div>
+    <div id="notes-f" class="stack" hidden>
+    <h2>Trzy formy czasownika</h2>
+    <p>Każdy czasownik ma trzy podstawowe formy, np. <b>go – went – gone</b> albo <b>work – worked – worked</b>. Cała sztuka polega na tym, żeby wiedzieć, która forma pasuje w danym miejscu. Prawie zawsze decyduje o tym słowo, które stoi <i>przed</i> czasownikiem.</p>
+    <div id="formcards" style="display:flex;flex-direction:column;gap:12px"></div>
+
+    <h3>Jak wybrać formę: co stoi przed czasownikiem?</h3>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Przed czasownikiem</th><th>Forma</th><th>Przykład</th></tr></thead>
+      <tbody id="decide"></tbody>
+    </table></div>
+
+    <h3>Regularne i nieregularne</h3>
+    <p><b>Regularne</b> (większość czasowników) mają 2. i 3. formę z końcówką -ed: work – worked – worked, play – played – played. Wystarczy znać jedną zasadę.</p>
+    <p><b>Nieregularne</b> to najstarsze i najczęściej używane czasowniki, dlatego zachowały dziwne formy, tak jak polskie „być – jestem – był”. Często da się je pogrupować:</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Wzór</th><th>Przykłady</th></tr></thead>
+      <tbody>
+        <tr><td>Wszystkie 3 takie same</td><td>put – put – put, cut – cut – cut, cost – cost – cost</td></tr>
+        <tr><td>2. i 3. takie same</td><td>buy – bought – bought, make – made – made, send – sent – sent</td></tr>
+        <tr><td>Końcówka -ought / -aught</td><td>bring – brought, think – thought, teach – taught, catch – caught</td></tr>
+        <tr><td>i – a – u</td><td>begin – began – begun, drink – drank – drunk, swim – swam – swum</td></tr>
+        <tr><td>-ew – -own</td><td>fly – flew – flown, know – knew – known</td></tr>
+        <tr><td>Wszystkie różne</td><td>go – went – gone, see – saw – seen, eat – ate – eaten</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>Jeszcze dwie formy pomocnicze</h3>
+    <div class="formsgrid">
+      <div><span class="chip k-v">goes / works</span><small>z -s: tylko he / she / it w Present Simple</small></div>
+      <div><span class="chip k-v">going / working</span><small>z -ing: po am / is / are / was / were</small></div>
+    </div>
+  </div>
+  </section>
+</main>
