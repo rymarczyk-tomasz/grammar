@@ -1,0 +1,16 @@
+{
+  "name": "gramatyka-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Serwer proxy dla Gramatyki krok po kroku: udostępnia aplikację i bezpiecznie woła Claude API",
+  "main": "index.js",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node index.js",
+    "test": "node --test test.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.8.0",
+    "express": "5.3.0"
+  }
+}

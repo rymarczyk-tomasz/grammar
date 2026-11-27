@@ -9,6 +9,7 @@
 <nav class="tabs" aria-label="Sekcje">
   <div class="wrap" role="tablist">
     <button role="tab" data-tab="today" aria-selected="true" id="tab-today">Dziś</button>
+    <button role="tab" data-tab="think" aria-selected="false" id="tab-think">Myśl</button>
     <button role="tab" data-tab="plan" aria-selected="false" id="tab-plan">Plan</button>
     <button role="tab" data-tab="quiz" aria-selected="false" id="tab-quiz">Ćwiczenia</button>
     <button role="tab" data-tab="cards" aria-selected="false" id="tab-cards">Fiszki</button>
@@ -18,6 +19,8 @@
 
 <main class="wrap">
   <section class="view" id="view-today"><div id="today" class="stack"></div></section>
+
+  <section class="view" id="view-think" hidden><div id="think" class="stack"></div></section>
 
   <section class="view" id="view-plan" hidden>
     <div class="progress"><span id="totalLabel">0%</span><div class="bar"><i id="totalBar"></i></div><span>poziomów zaliczonych</span></div>

@@ -77,11 +77,12 @@ async function initTts(){
 
 /* ===== state and saving ===== */
 const KEY="gramatyka-v1";
-const blank=()=>({steps:{},wrev:{},tasks:{},best:{},srs:{},srsMode:{},srsDay:{},miss:{},seen:{},day:{},streak:{n:0,last:""},qtype:"choice",ver:0,t:0,known:[],vknown:[]});
+const blank=()=>({steps:{},wrev:{},tasks:{},best:{},srs:{},srsMode:{},srsDay:{},miss:{},seen:{},day:{},streak:{n:0,last:""},qtype:"choice",ver:0,t:0,known:[],vknown:[],journal:[],customVocab:[]});
 let state=blank(),touched=false;
 try{const raw=localStorage.getItem(KEY);if(raw)state=Object.assign(blank(),JSON.parse(raw));}catch(e){}
 function migrate(){
   ["steps","wrev","tasks","best","srs","srsMode","srsDay","miss","seen","day"].forEach(k=>{if(!state[k]||typeof state[k]!=="object")state[k]={};});
+  ["journal","customVocab"].forEach(k=>{if(!Array.isArray(state[k]))state[k]=[];});
   if(!state.streak||typeof state.streak!=="object")state.streak={n:0,last:""};
   if((state.ver||0)<2){["e","m","h"].forEach(l=>{if(state.best["6_"+l]!=null){state.best["L_"+l]=state.best["6_"+l];delete state.best["6_"+l];}});state.ver=2;}
   if(state.ver<4){state=blank();state.ver=4;state.t=Date.now();}
@@ -801,6 +802,7 @@ function renderToday(){
      <div class="trowline"><span>Czekają na kolejny termin</span><b>${missIds().length-missDue().length}</b></div>
      <span class="hint">Pytanie z błędem wraca tego samego dnia, a potem po 1, 3 i 7 dniach. Znika po czterech poprawnych odpowiedziach.</span>
      ${missDue().length?'<div class="btnrow"><button class="btn" data-t="miss">Powtórz dzisiejsze błędy</button></div>':""}</div>`:""}
+   ${typeof journalTodayCard==="function"?journalTodayCard():""}
    <p class="hint" id="sync">${syncText()}</p>
    ${ttsChecked&&!canSay?'<p class="hint">Odsłuch wymowy nie jest dostępny w tym widoku. Powinien działać po otwarciu tej strony w przeglądarce Chrome.</p>':""}`;
 }
@@ -813,28 +815,31 @@ $("today").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(
   else if(k.startsWith("wrev:")){startWeekReview(k.slice(5));show("quiz");}
   else if(k==="cv"){show("cards");setCards("v");}
   else if(k==="cc"){show("cards");setCards("c");}
+  else if(k==="think")show("think");
 });
 
 /* ===== keep the active input visible above the on-screen keyboard ===== */
-function revealInput(t){if(!t||t.tagName!=="INPUT"||t.type!=="text")return;try{t.scrollIntoView({block:"center",behavior:"smooth"});}catch(e){}}
+function revealInput(t){if(!t||!((t.tagName==="INPUT"&&t.type==="text")||t.tagName==="TEXTAREA"))return;try{t.scrollIntoView({block:"center",behavior:"smooth"});}catch(e){}}
 document.addEventListener("focusin",e=>{const t=e.target;setTimeout(()=>revealInput(t),250);setTimeout(()=>revealInput(document.activeElement===t?t:null),700);});
 if(window.visualViewport)window.visualViewport.addEventListener("resize",()=>revealInput(document.activeElement));
 
 /* ===== tabs and boot ===== */
-const TABS=["today","plan","quiz","cards","notes"];
+const TABS=["today","think","plan","quiz","cards","notes"];
 let curTab="today";
 function show(name){
   curTab=name;
   document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===name));
   TABS.forEach(n=>$("view-"+n).hidden=n!==name);
-  $("top").hidden=name==="quiz"||name==="cards";
+  $("top").hidden=name==="quiz"||name==="cards"||name==="think";
   if(name==="today")renderToday();
+  if(name==="think"&&typeof renderThink==="function")renderThink();
   if(name==="notes"&&!$("notes-t").hidden)renderGuide();
   if(name==="cards")setCards($("cards-c").hidden?"v":"c");
   window.scrollTo(0,0);
 }
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>show(b.dataset.tab));
 function boot(){
+  (state.customVocab||[]).forEach(v=>{if(Array.isArray(v)&&v[0]&&!VOCAB.some(x=>x[0]===v[0]))VOCAB.push(v);});
   vocabDeck=new Deck({key:"vocab",items:VOCAB,id:v=>v[0],legacy:state.vknown||[],
     front:v=>`<span class="vfront">${vDir==="en"?v[0]:v[1]}</span>`,
     back:v=>`<span class="vback">${vDir==="en"?v[1]:v[0]}</span><div class="vex"><span>${v[2]}</span><i>${v[3]}</i></div>${v[4]?`<span class="vnote">${v[4]}</span>`:""}<div class="says">${sayBtn(v[0])}${sayBtn(v[2],"przykład")}</div>`,
